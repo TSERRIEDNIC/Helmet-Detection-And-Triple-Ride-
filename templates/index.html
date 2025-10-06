@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detected Violations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta http-equiv="refresh" content="5"> <!-- auto-refresh -->
+</head>
+<body>
+    <div class="container">
+        <h1>Detected Violations</h1>
+
+        {% if violations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle Number</th>
+                    <th>Violation Type</th>
+                    <th>Timestamp</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in violations %}
+                <tr>
+                    <td>{{ v.id }}</td>
+                    <td>{{ v.vehicle_number }}</td>
+                    <td>{{ v.type }}</td>
+                    <td>{{ v.timestamp }}</td>
+                    <td>
+                        <img src="{{ url_for('serve_image', filename=v.image) }}" class="thumbnail">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="no-data">No violations detected yet.</p>
+        {% endif %}
+    </div>
+</body>
